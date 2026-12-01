@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公众号排版编辑器</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; color: #21282a; background: #f3f1eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    main { max-width: 1540px; margin: 0 auto; padding: clamp(15px, 3vw, 44px); }
+    header, .actions, .pane-heading, .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    header { justify-content: space-between; align-items: end; margin-bottom: 20px; }
+    h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 650; margin: 0 0 5px; letter-spacing: -.035em; }
+    .description, .secondary { color: #565f60; font-size: 13px; margin: 0; }
+    button { cursor: pointer; border: 1px solid #c8cbc6; border-radius: 6px; background: #fffefb; color: #263436; padding: 8px 13px; }
+    button:hover { background: #e8efee; }
+    button.primary { color: white; background: #244c56; border-color: #244c56; }
+    button.primary:hover { background: #1b3c45; }
+    :focus-visible { outline: 2px solid #316571; outline-offset: 2px; }
+    .title-row { min-width: 0; margin-bottom: 12px; font-size: 14px; }
+    .title-row input { min-width: 0; flex: 1; padding: 9px 11px; border: 1px solid #c8cbc6; border-radius: 6px; background: #fffefb; }
+    .panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    .pane { min-width: 0; border: 1px solid #c8cbc6; border-radius: 8px; background: #fffefb; overflow: hidden; }
+    body.is-dragover .pane--editor { outline: 2px dashed #244c56; outline-offset: -4px; background: #f4f7f6; }
+    body.is-dragover #source { background: #f4f7f6; }
+    .pane-heading { justify-content: space-between; padding: 11px 14px; min-height: 44px; border-bottom: 1px solid #dedfd9; }
+    .pane-heading h2 { font-size: 14px; margin: 0; }
+    textarea, .preview-scroll { display: block; height: max(480px, calc(100dvh - 232px)); width: 100%; }
+    textarea { border: 0; padding: 16px; resize: vertical; color: #20282b; background: #fffefb; font: 14px/1.75 Consolas, 'Microsoft YaHei', monospace; }
+    textarea:focus-visible { outline-offset: -3px; }
+    .preview-scroll { overflow: auto; background: #eae9e3; padding: 14px; }
+    #preview { max-width: 390px; min-height: 100%; margin: auto; padding: 24px 20px 40px; background: #fff; overflow-wrap: anywhere; }
+    #preview:empty::before { content: '打开 Markdown 文件或输入文字，开始预览。'; color: #697575; font-size: 14px; }
+    #status { min-height: 24px; margin: 9px 0 0; }
+    @media (max-width: 810px) { .panes { grid-template-columns: 1fr; } textarea, .preview-scroll { height: 58vh; } }
+  </style>
+  <script src="editor-assets/marked.umd.js" defer></script>
+  <script src="editor-assets/purify.min.js" defer></script>
+  <script src="editor-assets/editor.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>公众号排版编辑器</h1>
+        <p class="description">编辑或拖入 Markdown，预览手机排版，复制富文本。</p>
+      </div>
+      <div class="actions">
+        <button id="open" type="button">打开文件</button>
+        <button id="clear" type="button">清空</button>
+        <button id="save-md" type="button">导出 Markdown</button>
+        <button id="save-html" type="button">导出 HTML</button>
+        <button class="primary" id="copy" type="button">复制正文</button>
+      </div>
+      <input id="file" type="file" accept=".md,.markdown,.txt,text/plain,text/markdown" hidden>
+    </header>
+    <div class="title-row">
+      <label for="title">公众号标题</label>
+      <input id="title" type="text" placeholder="填在公众号标题栏，与正文分开">
+      <button id="copy-title" type="button">复制标题</button>
+    </div>
+    <div class="panes">
+      <section class="pane pane--editor">
+        <div class="pane-heading"><h2><label for="source">Markdown</label></h2><span class="secondary" id="count"></span></div>
+        <textarea id="source" spellcheck="false" placeholder="粘贴文章、拖入 .md 文件，或选择上方的「打开文件」。&#10;单独一行 ---（前后留空行）可指定星环分隔位置。"></textarea>
+      </section>
+      <section class="pane">
+        <div class="pane-heading"><h2>手机正文预览</h2></div>
+        <div class="preview-scroll"><article id="preview"></article></div>
+      </section>
+    </div>
+    <p class="secondary" id="status" role="status"></p>
+  </main>
+</body>
+</html>
