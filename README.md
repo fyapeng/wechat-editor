@@ -2,7 +2,7 @@
 
 纯静态 Markdown 转微信公众号富文本编辑器，复刻《如此健康三十年》所用的深青色星环排版样式，零构建、无外部 CDN 依赖。
 
-- 在线访问：<https://fyapeng.com/wechat-editor/>
+- 在线访问：<https://wechat-editor.fyapeng.com/>
 - 源代码：<https://github.com/fyapeng/wechat-editor>
 
 ## 主要功能
