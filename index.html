@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>公众号排版编辑器</title>
+  <title>公众号排版编辑器 · 申椿</title>
   <style>
     :root { color-scheme: light; font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; color: #21282a; background: #f3f1eb; }
     * { box-sizing: border-box; }
@@ -35,7 +35,28 @@
     #preview:empty::before { content: '打开 Markdown 文件或输入文字，开始预览。'; color: #697575; font-size: 14px; }
     #status { min-height: 24px; margin: 9px 0 0; }
     @media (max-width: 810px) { .panes { grid-template-columns: 1fr; } textarea, .preview-scroll { height: 58vh; } }
-  </style>
+  /* 申椿站群导航 */
+.sencium-network {
+  background: #222b28;
+  color: #f3f1e9;
+  padding: 20px clamp(20px, 5vw, 72px);
+  font: 14px/1.6 system-ui, sans-serif;
+}
+.sencium-network .sn-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+.sencium-network .sn-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.sencium-network a { color: #e3e6dc; font: inherit; text-decoration: none; padding: 3px 0; }
+.sencium-network a.sn-brand { color: #fff; font-family: Georgia, serif; font-weight: bold; }
+.sencium-network a:hover, .sencium-network a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 4px; }
+.sencium-network a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+/* end sencium-network */
+</style>
   <script src="editor-assets/marked.umd.js" defer></script>
   <script src="editor-assets/purify.min.js" defer></script>
   <script src="editor-assets/editor.js?v=2" defer></script>
@@ -73,5 +94,24 @@
     </div>
     <p class="secondary" id="status" role="status"></p>
   </main>
+<!-- sencium-network:start -->
+<nav class="sencium-network" aria-label="申椿站群">
+  <div class="sn-inner">
+    <a class="sn-brand" href="https://sencium.org/">申椿主站</a>
+    <div class="sn-links">
+        <a href="https://senecon.sencium.org/">申椿学堂</a>
+        <a href="https://methods.sencium.org/">实证方法</a>
+        <a href="https://ume.sencium.org/">理解现代经济学</a>
+        <a href="https://healthecon.sencium.org/">健康经济学</a>
+        <a href="https://senlab.sencium.org/">SenLab 文献库</a>
+        <a href="https://nber.sencium.org/">NBER Weekly</a>
+        <a href="https://top5papers.sencium.org/">Top5 论文</a>
+        <a href="https://senecon-see.sencium.org/">结构估计导论</a>
+        <a href="https://senecon-ote.sencium.org/">最优运输理论</a>
+        <a href="/" aria-current="location">排版工具</a>
+    </div>
+  </div>
+</nav>
+<!-- sencium-network:end -->
 </body>
 </html>

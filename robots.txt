@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wechat-editor.sencium.org/sitemap.xml
